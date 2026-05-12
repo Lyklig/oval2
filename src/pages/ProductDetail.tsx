@@ -2,8 +2,32 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { PRODUCTS } from '../constants';
 import { Product } from '../types';
 import { motion } from 'motion/react';
-import { ArrowLeft, Plus, Minus, Check, Heart, Twitter, Facebook, Link as LinkIcon, Share2, Search } from 'lucide-react';
+import { ArrowLeft, Plus, Minus, Check, Heart, Twitter, Facebook, Link as LinkIcon, Share2, Search, Star } from 'lucide-react';
 import { useState, useRef, CSSProperties, MouseEvent } from 'react';
+
+const REVIEWS = [
+  {
+    id: 1,
+    author: "ELIAS V.",
+    rating: 5,
+    date: "2024-03-12",
+    content: "The attention to detail in the packaging alone is insane. The product itself feels like it's from 10 years in the future. Engineering at its finest.",
+  },
+  {
+    id: 2,
+    author: "MARCUS L.",
+    rating: 4,
+    date: "2024-03-05",
+    content: "Extremely clean design. Software integration is seamless. Only minor gripe is the finger-print magnet finish, but it's worth it for the performance.",
+  },
+  {
+    id: 3,
+    author: "SARAH K.",
+    rating: 5,
+    date: "2024-02-28",
+    content: "Finally, something that doesn't look like everything else. Brutalist aesthetic at its peak. The sound profile is incredibly wide.",
+  },
+];
 
 interface ProductDetailProps {
   addToCart: (product: Product) => void;
@@ -208,6 +232,72 @@ export default function ProductDetail({ addToCart, wishlist, toggleWishlist }: P
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Reviews Section */}
+      <div className="mt-32 pt-24 border-t border-black/5">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
+          <div>
+            <h4 className="font-dot text-xs tracking-[0.4em] mb-4 text-brand-red uppercase">Community Feedback</h4>
+            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase leading-[0.8]">
+              Verified <br /> <span className="text-brand-gray/20">Responses</span>
+            </h2>
+          </div>
+          <div className="flex items-center space-x-6 text-sm font-dot">
+            <div className="flex text-brand-black">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <Star key={star} size={16} fill="currentColor" strokeWidth={0} />
+              ))}
+            </div>
+            <span className="tracking-widest">4.8 / 5.0 RATING</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {REVIEWS.map((review) => (
+            <motion.div 
+              key={review.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-8 border border-black/5 bg-white relative group"
+            >
+              <div className="absolute top-0 right-0 p-4 font-dot text-[10px] text-brand-gray opacity-20 group-hover:opacity-100 transition-opacity">
+                {review.date}
+              </div>
+              <div className="flex mb-6 text-brand-red">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star 
+                    key={i} 
+                    size={10} 
+                    fill={i < review.rating ? "currentColor" : "none"} 
+                    stroke={i < review.rating ? "none" : "currentColor"}
+                    className="mr-1"
+                  />
+                ))}
+              </div>
+              <p className="text-brand-black text-sm leading-relaxed mb-8 font-medium">
+                "{review.content}"
+              </p>
+              <div className="flex items-center space-x-3">
+                <div className="w-1.5 h-1.5 bg-black rounded-full" />
+                <span className="font-dot text-[10px] tracking-widest text-brand-gray uppercase">
+                  {review.author}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-24 p-12 border border-black/5 bg-gray-50 flex flex-col items-center text-center">
+          <h3 className="text-xl font-bold tracking-tight uppercase mb-4">WANT TO SHARE YOUR EXPERIENCE?</h3>
+          <p className="text-brand-gray text-sm mb-8 max-w-sm">
+            Join the collective. Your feedback helps us push the boundaries of technical design.
+          </p>
+          <button className="px-8 py-4 border border-black font-dot text-xs tracking-widest hover:bg-black hover:text-white transition-all uppercase">
+            Write a review
+          </button>
         </div>
       </div>
     </motion.div>
